@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>项目看板 · Vibe Coding Guardrails</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="masthead">
+      <div class="brand-lockup">
+        <span class="brand-mark" aria-hidden="true">VG</span>
+        <div>
+          <p class="eyebrow">VIBE CODING GUARDRAILS</p>
+          <h1>项目看板</h1>
+        </div>
+      </div>
+      <div class="project-meta" aria-live="polite">
+        <span id="source-mode" class="source-chip">只读</span>
+        <div>
+          <strong id="project-name">正在读取项目…</strong>
+          <span id="project-phase">—</span>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="team-section" aria-labelledby="team-title">
+        <div class="section-heading inline-heading">
+          <div>
+            <p class="section-index">01 / AI 团队</p>
+            <h2 id="team-title">一个团队，职责分明</h2>
+          </div>
+          <p>只高亮当前任务的真实负责人</p>
+        </div>
+        <div id="team-grid" class="team-grid" aria-live="polite"></div>
+      </section>
+
+      <div class="workbench">
+        <section class="task-panel" aria-labelledby="task-title">
+          <div class="task-topline">
+            <div>
+              <p class="section-index light">02 / 现在在做什么</p>
+              <h2 id="task-title">AI 现在在做什么</h2>
+            </div>
+            <div class="task-badges">
+              <span id="task-owner" class="role-badge">尚未指定</span>
+              <span id="task-status" class="status-badge">暂无任务</span>
+            </div>
+          </div>
+          <p id="task-objective" class="task-objective">当前没有正式任务。</p>
+          <div class="task-boundaries">
+            <div class="boundary-block allow-block">
+              <h3><span aria-hidden="true">+</span> 允许修改</h3>
+              <ul id="allowed-list" class="boundary-list"></ul>
+            </div>
+            <div class="boundary-block stop-block">
+              <h3><span aria-hidden="true">−</span> 不要改动</h3>
+              <ul id="forbidden-list" class="boundary-list"></ul>
+            </div>
+          </div>
+          <div class="acceptance-row">
+            <div>
+              <p class="micro-label">验收要求</p>
+              <ul id="acceptance-list" class="acceptance-list"></ul>
+            </div>
+            <div id="verification-card" class="verification-card">
+              <span id="verification-dot" class="state-dot"></span>
+              <div>
+                <p class="micro-label">是否已经检查</p>
+                <strong id="verification-label">暂无任务</strong>
+                <p id="verification-detail">创建任务后显示最低验收证据。</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="guardrails-panel" aria-labelledby="guardrails-title">
+          <div class="section-heading compact-heading">
+            <div>
+              <p class="section-index">04 / 四层保护</p>
+              <h2 id="guardrails-title">四层保护</h2>
+            </div>
+          </div>
+          <div id="guardrails-list" class="guardrails-list"></div>
+          <p class="guardrails-note">所有状态都来自项目正式记录；本看板只读，不会修改项目。</p>
+        </section>
+      </div>
+
+      <section class="issues-section" aria-labelledby="issues-title">
+        <div class="section-heading inline-heading">
+          <div>
+            <p class="section-index">03 / 问题记录</p>
+            <h2 id="issues-title">问题进入队列，不打断当前目标</h2>
+          </div>
+          <p><span id="issue-total">0</span> 个正式事项 · 只读投影</p>
+        </div>
+        <div id="issue-board" class="issue-board" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <footer>
+      <span>V1.2 Showcase Edition</span>
+      <span>正式状态 → 项目看板</span>
+    </footer>
+  </div>
+  <div id="error-banner" class="error-banner" role="alert" hidden></div>
+  <script src="/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Vibe Coding Guardrails"
+  short_description: "Scope work, explain progress, and stop costly retry loops"
+  default_prompt: "Use $vibe-coding-guardrails to manage my project and explain its current progress in plain language."
